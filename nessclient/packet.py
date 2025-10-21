@@ -145,7 +145,7 @@ class DataIterator:
     def take_bytes(self, n: int, half: bool = False) -> str:
         multi = 2 if not half else 1
         position = self._position
-        self._position += n * multi
+        self._position += n / multi
         if self._position > len(self._data):
             raise ValueError("Unable to take more data than exists")
 
