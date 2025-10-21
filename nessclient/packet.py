@@ -38,11 +38,30 @@ class Packet:
         return int(self.length) | (self.seq << 7)
 
     @property
-    def length(self) -> int:
-        if is_user_interface_req(self.start):
-            return len(self.data)
-        else:
-            return int(len(self.data) / 2)
+    @property
+    def checksum(self) -> int:
+        """TODO: Implement this function"""
+        data = ''
+        data += '{:02x}'.format(self.start)
+
+        if self.address is not None:
+            if is_user_interface_req(self.start):
+                data += '{:01x}'.format(self.address)
+            else:
+                data += '{:02x}'.format(self.address)
+
+        data += '{:02x}'.format(self.length_field)
+        data += '{:02x}'.format(self.command.value)
+        data += self.data
+        if self.timestamp is not None:
+            data += self.timestamp.strftime('%y%m%d%H%M%S')
+
+        # Calculate checksum by summing all bytes
+        checksum = 0
+        for i in range(0, len(data), 2):
+            checksum += int(data[i:i+2], 16)
+    
+        return checksum & 0xFF
 
     @property
     def checksum(self) -> int:
