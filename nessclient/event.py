@@ -36,9 +36,9 @@ class BaseEvent(object):
         if packet.command == CommandType.SYSTEM_STATUS:
             return SystemStatusEvent.decode(packet)
         elif packet.command == CommandType.USER_INTERFACE:
-            return StatusUpdate.decode(packet)
-        else:
             raise ValueError("Unknown command: {}".format(packet.command))
+        else:
+            return StatusUpdate.decode(packet)
 
     def encode(self) -> Packet:
         raise NotImplementedError()
