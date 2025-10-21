@@ -46,9 +46,18 @@ class Packet:
 
     @property
     def checksum(self) -> int:
-        bytes = self.encode(with_checksum=False)
-        total = sum([ord(x) for x in bytes]) & 0xff
-        return 256 - total
+        """TODO: Implement this function"""
+        # Get the packet data without checksum
+        data = self.encode(with_checksum=False)
+    
+        # Convert hex string to bytes and sum them
+        checksum_value = 0
+        for i in range(0, len(data), 2):
+            byte_value = int(data[i:i+2], 16)
+            checksum_value += byte_value
+    
+        # Return the lower 8 bits
+        return checksum_value & 0xFF
 
     def encode(self, with_checksum: bool = True) -> str:
         data = ''
