@@ -119,7 +119,7 @@ class SystemStatusEvent(BaseEvent):
         )
 
 
-class StatusUpdate(BaseEvent):
+class StatusUpdate():
     class RequestID(Enum):
         ZONE_INPUT_UNSEALED = 0x0
         ZONE_RADIO_UNSEALED = 0x1
